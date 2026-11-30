@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26231e"/>
+      <stop offset="1" stop-color="#121110"/>
+    </linearGradient>
+    <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="196" y1="178" x2="828" y2="846">
+      <stop offset="0" stop-color="#f7dcab"/>
+      <stop offset="1" stop-color="#e3a752"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="232" fill="url(#bg)"/>
+  <rect x="34" y="34" width="956" height="956" rx="230" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
+  <!-- The musical coda sign: a ring crossed by two strokes -->
+  <g fill="none" stroke="url(#mark)" stroke-width="76" stroke-linecap="round">
+    <ellipse cx="512" cy="512" rx="208" ry="244"/>
+    <path d="M512 178V846"/>
+    <path d="M196 512H828"/>
+  </g>
+</svg>
