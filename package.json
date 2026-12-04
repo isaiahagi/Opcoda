@@ -1,0 +1,15 @@
+{
+  "name": "opcoda-webchat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple Opcoda webchat for deepseek-v4.1-flash (free DeepSeek web bridge)",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
