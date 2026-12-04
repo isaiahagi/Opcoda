@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opcoda",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-04",
+
+  // The chat page is static. Only the API runs in the worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/v1/*"]
+  },
+
+  // Private path to the model gateway on the host PC (cloudflared + Workers VPC).
+  // No public hostname. UPSTREAM_BASE_URL overrides this when set as a secret/var.
+  "vpc_services": [
+    { "binding": "CODA_MODEL", "service_id": "01a0fa7a-719c-7010-a2b7-d80b9c105df1", "remote": true }
+  ],
+
+  "vars": {
+    "MODEL_ID": "deepseek-v4.1-flash",
+    "PROVIDER_NAME": "opcoda"
+  },
+
+  "routes": [
+    { "pattern": "opcoda.cc", "custom_domain": true },
+    { "pattern": "www.opcoda.cc", "custom_domain": true }
+  ],
+
+  "workers_dev": true
+}
