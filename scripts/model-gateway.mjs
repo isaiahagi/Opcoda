@@ -156,6 +156,15 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`model gateway is already running on ${HOST}:${PORT}. Leave that one up.`);
+    process.exit(0);
+  }
+  console.error(err.message);
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   console.log(`model gateway  http://${HOST}:${PORT}  →  ${LOCAL_MODEL}`);
 });
